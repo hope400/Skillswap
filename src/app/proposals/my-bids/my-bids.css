@@ -1,0 +1,252 @@
+.page-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.page-header h1 {
+  font-size: 36px;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin-bottom: 8px;
+}
+
+.page-header p { color: #6b7280; }
+
+.btn-browse {
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.3);
+}
+
+.btn-browse:hover {
+  transform: translateY(-2px);
+}
+
+.error-box {
+  background: #fef2f2;
+  color: #dc2626;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1px solid #fecaca;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.success-box {
+  background: #f0fdf4;
+  color: #16a34a;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1px solid #bbf7d0;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 0;
+  color: #6b7280;
+  gap: 16px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #ede9fe;
+  border-top-color: #7c3aed;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.bids-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: #6b7280;
+}
+
+.empty-icon { font-size: 56px; margin-bottom: 16px; }
+
+.empty-state h3 {
+  font-size: 20px;
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+.empty-state p { margin-bottom: 24px; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.bid-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid #ede9fe;
+  box-shadow: 0 2px 12px rgba(109, 40, 217, 0.04);
+  transition: all 0.2s;
+}
+
+.bid-card:hover {
+  box-shadow: 0 8px 24px rgba(109, 40, 217, 0.1);
+  border-color: #c4b5fd;
+}
+
+.bid-header { margin-bottom: 16px; }
+
+.bid-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bid-status {
+  padding: 4px 14px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.status-pending { background: #fef3c7; color: #92400e; }
+.status-accepted { background: #d1fae5; color: #065f46; }
+.status-rejected { background: #fef2f2; color: #dc2626; }
+
+.bid-price {
+  font-size: 26px;
+  font-weight: 800;
+  color: #7c3aed;
+}
+
+.job-info { margin-bottom: 14px; }
+
+.job-title-link {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a2e;
+  cursor: pointer;
+  margin: 0 0 8px 0;
+  transition: color 0.2s;
+}
+
+.job-title-link:hover { color: #7c3aed; }
+
+.job-meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.job-category {
+  background: #ede9fe;
+  color: #7c3aed;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.job-budget {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.bid-message {
+  background: #f8f7ff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border: 1px solid #ede9fe;
+}
+
+.bid-message p {
+  color: #4b5563;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bid-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.btn-withdraw {
+  background: transparent;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-withdraw:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
+.btn-withdraw:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-view-job {
+  background: transparent;
+  color: #7c3aed;
+  border: 1px solid #ddd6fe;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-view-job:hover {
+  background: #7c3aed;
+  color: white;
+  border-color: #7c3aed;
+}

@@ -1,0 +1,134 @@
+<div class="page-container">
+
+  <div class="loading" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading job...</p>
+  </div>
+
+  <div class="error-box" *ngIf="errorMessage">{{ errorMessage }}</div>
+  <div class="success-box" *ngIf="successMessage">{{ successMessage }}</div>
+
+  <ng-container *ngIf="job && !isLoading">
+
+    <button class="back-link" (click)="router.navigate(['/jobs'])">← Back to Jobs</button>
+
+    <div class="job-layout">
+
+      <div class="job-main">
+
+        <div class="job-header">
+          <div class="job-meta">
+            <span class="job-category">{{ job.category }}</span>
+            <span class="job-status" [ngClass]="'status-' + job.status">
+              {{ job.status }}
+            </span>
+          </div>
+          <h1>{{ job.title }}</h1>
+          <p class="job-owner" *ngIf="job.owner">
+            Posted by
+            <strong>{{ job.owner.name || job.owner.username }}</strong>
+          </p>
+        </div>
+
+        <div class="job-description-card">
+          <h3>Job Description</h3>
+          <p>{{ job.description }}</p>
+        </div>
+
+        <div class="freelancer-card" *ngIf="job.freelancer">
+          <h3>Assigned Freelancer</h3>
+          <div class="user-info">
+            <div class="user-avatar">{{ job.freelancer.name?.charAt(0) }}</div>
+            <div>
+              <div class="user-name">{{ job.freelancer.name }}</div>
+              <div class="user-username">@{{ job.freelancer.username }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="proposals-section" *ngIf="isOwner">
+          <h3>Proposals <span class="badge">{{ proposals.length }}</span></h3>
+
+          <div class="empty-proposals" *ngIf="proposals.length === 0">
+            <p>No proposals yet. Share your job to attract freelancers!</p>
+          </div>
+
+          <div class="proposal-card" *ngFor="let proposal of proposals">
+            <div class="proposal-header">
+              <div class="user-info">
+                <div class="user-avatar small">
+                  {{ proposal.freelancer?.name?.charAt(0) || '?' }}
+                </div>
+                <div>
+                  <div class="user-name">{{ proposal.freelancer?.name }}</div>
+                  <div class="user-username">@{{ proposal.freelancer?.username }}</div>
+                </div>
+              </div>
+              <div class="proposal-price">${{ proposal.price }}</div>
+            </div>
+            <p class="proposal-message">{{ proposal.cover_letter || proposal.message }}</p>
+            <div class="proposal-actions">
+              <button
+                (click)="acceptProposal(proposal.id)"
+                class="btn-accept"
+                [disabled]="isActionLoading">
+                ✓ Accept Proposal
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="job-sidebar">
+
+        <div class="sidebar-card">
+          <div class="budget-display">
+            <div class="budget-label">Budget</div>
+            <div class="budget-amount">${{ job.budget }}</div>
+          </div>
+        </div>
+
+        <div class="sidebar-card actions-card">
+          <h4>Actions</h4>
+
+          <button
+            *ngIf="canSubmitProposal"
+            (click)="router.navigate(['/proposals/submit', jobId])"
+            class="btn-action btn-primary">
+            Submit Proposal
+          </button>
+
+          <button
+            *ngIf="canComplete"
+            (click)="completeJob()"
+            class="btn-action btn-success"
+            [disabled]="isActionLoading">
+            {{ isActionLoading ? 'Processing...' : 'Mark as Completed' }}
+          </button>
+
+          <button
+            *ngIf="canReview"
+            (click)="goToReview()"
+            class="btn-action btn-review">
+            Leave a Review
+          </button>
+
+          <div class="no-actions"
+            *ngIf="!canSubmitProposal && !canComplete && !canReview && !isOwner">
+            <p>No actions available for this job.</p>
+          </div>
+        </div>
+
+        <div class="sidebar-card" *ngIf="!isOwner && job.status !== 'open'">
+          <h4>Job Status</h4>
+          <p class="status-info">
+            This job is currently <strong>{{ job.status }}</strong>.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </ng-container>
+</div>

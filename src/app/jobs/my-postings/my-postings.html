@@ -1,0 +1,54 @@
+<div class="page-container">
+
+  <div class="page-header">
+    <div>
+      <h1>My Job Postings</h1>
+      <p>Manage all the jobs you have posted</p>
+    </div>
+    <a routerLink="/jobs/post" class="btn-primary">+ Post New Job</a>
+  </div>
+
+  <div class="error-box" *ngIf="errorMessage">
+    {{ errorMessage }}
+    <button class="retry-btn" (click)="loadMyPostings()">Retry</button>
+  </div>
+
+  <div class="loading" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading your jobs...</p>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage">
+
+    <div class="empty-state" *ngIf="jobs.length === 0">
+      <div class="empty-icon">📋</div>
+      <h3>No jobs posted yet</h3>
+      <p>Post your first job to start receiving proposals</p>
+      <a routerLink="/jobs/post" class="btn-primary">Post a Job</a>
+    </div>
+
+    <div class="jobs-list" *ngIf="jobs.length > 0">
+      <div
+        class="job-card"
+        *ngFor="let job of jobs"
+        (click)="goToJob(job.id)">
+        <div class="job-card-left">
+          <div class="job-card-header">
+            <span class="job-category">{{ job.category }}</span>
+            <span class="job-status" [ngClass]="'status-' + job.status">
+              {{ job.status }}
+            </span>
+          </div>
+          <h3>{{ job.title }}</h3>
+          <p>{{ job.description }}</p>
+        </div>
+        <div class="job-card-right">
+          <div class="budget">${{ job.budget }}</div>
+          <button class="btn-view">Manage →</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

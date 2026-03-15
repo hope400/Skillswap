@@ -1,0 +1,59 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Create Account</h2>
+    <p class="subtitle">Join the SkillSwap community</p>
+
+    <div class="error-box" *ngIf="errorMessage">
+      {{ errorMessage }}
+      <div *ngIf="suggestedUsername" class="suggestion">
+        Suggested username: <strong>{{ suggestedUsername }}</strong>
+        <button (click)="useSuggestedUsername()" class="btn-suggest">Use this</button>
+      </div>
+    </div>
+
+    <div class="success-box" *ngIf="successMessage">
+      {{ successMessage }}
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" [(ngModel)]="name" name="name" placeholder="John Doe" required />
+      </div>
+
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" [(ngModel)]="username" name="username" placeholder="johndoe" required />
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="email" name="email" placeholder="john@email.com" required />
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" [(ngModel)]="password" name="password" placeholder="Min 6 characters" required />
+      </div>
+
+      <div class="form-group">
+        <label>Bio</label>
+        <textarea [(ngModel)]="bio" name="bio" placeholder="Tell us about yourself..." rows="3"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Skills <span class="hint">(comma separated)</span></label>
+        <input type="text" [(ngModel)]="skillsInput" name="skills" placeholder="e.g. Angular, TypeScript, Design" />
+      </div>
+
+      <button type="submit" class="btn-primary" [disabled]="isLoading">
+        {{ isLoading ? 'Creating account...' : 'Create Account' }}
+      </button>
+    </form>
+
+    <p class="switch-auth">
+      Already have an account?
+      <a routerLink="/auth/login">Login here</a>
+    </p>
+  </div>
+</div>

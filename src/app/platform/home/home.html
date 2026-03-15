@@ -1,0 +1,77 @@
+<div class="home">
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">⚡ The Freelance Marketplace</div>
+      <h1>Find Skills.<br><span class="highlight">Get Work Done.</span></h1>
+      <p>SkillSwap connects talented freelancers with clients<br>who need their expertise — fast and reliably.</p>
+      <div class="hero-buttons">
+        <a routerLink="/jobs" class="btn-primary">Browse Jobs</a>
+        <a *ngIf="!isLoggedIn" routerLink="/auth/register" class="btn-secondary">Join for Free →</a>
+        <a *ngIf="isLoggedIn" routerLink="/jobs/post" class="btn-secondary">Post a Job →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" *ngIf="stats">
+    <div class="stats-container">
+      <div class="stat-card">
+        <div class="stat-number">{{ stats.total_users }}</div>
+        <div class="stat-label">Total Users</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ stats.active_jobs }}</div>
+        <div class="stat-label">Active Jobs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">${{ stats.total_value_moved }}</div>
+        <div class="stat-label">Value Moved</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works">
+    <div class="section-container">
+      <div class="section-tag">How It Works</div>
+      <h2>Simple. Fast. Reliable.</h2>
+      <p class="section-subtitle">Get started in minutes with our streamlined process</p>
+      <div class="steps">
+        <div class="step">
+          <span class="step-icon">📝</span>
+          <div class="step-number">1</div>
+          <h3>Post a Job</h3>
+          <p>Describe what you need, set your budget and category</p>
+        </div>
+        <div class="step">
+          <span class="step-icon">💼</span>
+          <div class="step-number">2</div>
+          <h3>Get Proposals</h3>
+          <p>Skilled freelancers submit their best competitive offers</p>
+        </div>
+        <div class="step">
+          <span class="step-icon">🤝</span>
+          <div class="step-number">3</div>
+          <h3>Accept & Work</h3>
+          <p>Choose the best fit and collaborate to completion</p>
+        </div>
+        <div class="step">
+          <span class="step-icon">⭐</span>
+          <div class="step-number">4</div>
+          <h3>Leave a Review</h3>
+          <p>Rate your experience and build your reputation</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Ready to get started?</h2>
+    <p>Join thousands of freelancers and clients on SkillSwap today.</p>
+    <div class="hero-buttons">
+      <a *ngIf="!isLoggedIn" routerLink="/auth/register" class="btn-primary">Create Free Account</a>
+      <a *ngIf="isLoggedIn" routerLink="/jobs/post" class="btn-primary">Post a Job Now</a>
+      <a routerLink="/jobs" class="btn-secondary">Browse Jobs</a>
+    </div>
+  </section>
+
+</div>

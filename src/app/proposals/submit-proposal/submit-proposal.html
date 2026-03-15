@@ -1,0 +1,64 @@
+<div class="page-container">
+
+  <div class="loading" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading job details...</p>
+  </div>
+
+  <ng-container *ngIf="!isLoading">
+
+    <button class="back-link" (click)="router.navigate(['/jobs', jobId])">
+      ← Back to Job
+    </button>
+
+    <!-- Job Summary -->
+    <div class="job-summary" *ngIf="job">
+      <div class="job-summary-header">
+        <span class="job-category">{{ job.category }}</span>
+        <span class="job-budget">${{ job.budget }}</span>
+      </div>
+      <h2>{{ job.title }}</h2>
+      <p>{{ job.description }}</p>
+    </div>
+
+    <div class="form-card">
+      <h1>Submit Your Proposal</h1>
+      <p class="subtitle">Make a compelling offer to win this job</p>
+
+      <div class="error-box" *ngIf="errorMessage">{{ errorMessage }}</div>
+      <div class="success-box" *ngIf="successMessage">{{ successMessage }}</div>
+
+      <form (ngSubmit)="onSubmit()">
+
+        <div class="form-group">
+          <label>Your Price ($)</label>
+          <input
+            type="number"
+            [(ngModel)]="price"
+            name="price"
+            placeholder="Enter your price"
+            required
+          />
+          <span class="hint">Job budget is ${{ job?.budget }}</span>
+        </div>
+
+        <div class="form-group">
+          <label>Cover Letter</label>
+          <textarea
+            [(ngModel)]="coverLetter"
+            name="coverLetter"
+            placeholder="Explain why you are the best fit for this job..."
+            rows="6"
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Submitting...' : 'Submit Proposal' }}
+        </button>
+
+      </form>
+    </div>
+
+  </ng-container>
+</div>

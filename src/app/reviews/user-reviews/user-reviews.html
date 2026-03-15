@@ -1,0 +1,95 @@
+<div class="page-container">
+
+  <!-- REVIEW SUBMISSION MODE -->
+  <ng-container *ngIf="isReviewMode">
+    <button class="back-link" (click)="router.navigate(['/jobs', jobId])">
+      ← Back to Job
+    </button>
+
+    <div class="review-card">
+      <div class="review-header">
+        <h1>Leave a Review</h1>
+        <p>Share your experience working with this person</p>
+      </div>
+
+      <div class="error-box" *ngIf="errorMessage">{{ errorMessage }}</div>
+      <div class="success-box" *ngIf="successMessage">{{ successMessage }}</div>
+
+      <div class="rating-section">
+        <label>Your Rating</label>
+        <div class="stars">
+          <button
+            *ngFor="let star of [1,2,3,4,5]"
+            class="star"
+            [ngClass]="{ active: star <= rating }"
+            (click)="setRating(star)"
+            type="button">
+            ★
+          </button>
+        </div>
+        <p class="rating-text" *ngIf="rating > 0">
+          {{ rating === 1 ? 'Poor' :
+             rating === 2 ? 'Fair' :
+             rating === 3 ? 'Good' :
+             rating === 4 ? 'Very Good' : 'Excellent' }}
+        </p>
+      </div>
+
+      <div class="form-group">
+        <label>Comment (optional)</label>
+        <textarea
+          [(ngModel)]="comment"
+          name="comment"
+          placeholder="Share your experience..."
+          rows="5">
+        </textarea>
+      </div>
+
+      <button
+        class="btn-primary"
+        (click)="submitReview()"
+        [disabled]="isSubmitting || rating === 0">
+        {{ isSubmitting ? 'Submitting...' : 'Submit Review' }}
+      </button>
+    </div>
+  </ng-container>
+
+  <!-- REVIEWS LIST MODE -->
+  <ng-container *ngIf="!isReviewMode">
+    <h1 class="page-title">User Reviews</h1>
+
+    <div class="loading" *ngIf="isLoading">
+      <div class="spinner"></div>
+      <p>Loading reviews...</p>
+    </div>
+
+    <div class="error-box" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <div class="reviews-list" *ngIf="!isLoading">
+      <div class="empty-state" *ngIf="reviews.length === 0">
+        <div class="empty-icon">⭐</div>
+        <h3>No reviews yet</h3>
+        <p>This user has not received any reviews yet</p>
+      </div>
+
+      <div class="review-item" *ngFor="let review of reviews">
+        <div class="review-top">
+          <div class="reviewer-info">
+            <div class="avatar">{{ review.reviewer?.name?.charAt(0) || '?' }}</div>
+            <div>
+              <div class="reviewer-name">{{ review.reviewer?.name }}</div>
+              <div class="reviewer-username">@{{ review.reviewer?.username }}</div>
+            </div>
+          </div>
+          <div class="star-display">
+            <span *ngFor="let s of [1,2,3,4,5]"
+              class="star-icon"
+              [ngClass]="{ filled: s <= review.rating }">★</span>
+          </div>
+        </div>
+        <p class="review-comment" *ngIf="review.comment">{{ review.comment }}</p>
+      </div>
+    </div>
+  </ng-container>
+
+</div>

@@ -1,0 +1,63 @@
+<div class="page-container">
+  <div class="form-card">
+
+    <div class="form-header">
+      <a routerLink="/jobs" class="back-link">← Back to Jobs</a>
+      <h1>Post a New Job</h1>
+      <p>Fill in the details to attract the best freelancers</p>
+    </div>
+
+    <div class="error-box" *ngIf="errorMessage">{{ errorMessage }}</div>
+    <div class="success-box" *ngIf="successMessage">{{ successMessage }}</div>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Job Title</label>
+        <input
+          type="text"
+          [(ngModel)]="title"
+          name="title"
+          placeholder="e.g. Build a responsive landing page"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea
+          [(ngModel)]="description"
+          name="description"
+          placeholder="Describe the work, requirements, and expectations..."
+          rows="5"
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Budget ($)</label>
+          <input
+            type="number"
+            [(ngModel)]="budget"
+            name="budget"
+            placeholder="e.g. 500"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <select [(ngModel)]="category" name="category" required>
+            <option value="">Select a category</option>
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary" [disabled]="isLoading || !!successMessage">
+        {{ isLoading ? 'Posting...' : 'Post Job' }}
+      </button>
+    </form>
+
+  </div>
+</div>

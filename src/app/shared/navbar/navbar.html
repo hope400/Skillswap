@@ -1,0 +1,33 @@
+<!-- Loading bar -->
+<div class="loading-bar" *ngIf="isNavigating">
+  <div class="loading-bar-inner"></div>
+</div>
+
+<nav class="navbar">
+  <div class="nav-container">
+
+    <a routerLink="/" class="nav-brand">
+       <span>SkillSwap</span>
+    </a>
+
+    <div class="nav-links">
+      <a routerLink="/jobs" routerLinkActive="active">Browse Jobs</a>
+
+      <ng-container *ngIf="isLoggedIn; else guestLinks">
+        <a routerLink="/jobs/post" routerLinkActive="active">Post a Job</a>
+        <a routerLink="/jobs/my-postings" routerLinkActive="active">My Jobs</a>
+        <a routerLink="/proposals/my-bids" routerLinkActive="active">My Bids</a>
+        <a routerLink="/users/me" routerLinkActive="active" class="nav-username">
+          👤 {{ currentUser?.username }}
+        </a>
+        <button (click)="logout()" class="btn-logout">Logout</button>
+      </ng-container>
+
+      <ng-template #guestLinks>
+        <a routerLink="/auth/login" routerLinkActive="active">Login</a>
+        <a routerLink="/auth/register" class="btn-register">Get Started</a>
+      </ng-template>
+    </div>
+
+  </div>
+</nav>

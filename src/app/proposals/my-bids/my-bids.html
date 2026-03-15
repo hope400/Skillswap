@@ -1,0 +1,76 @@
+<div class="page-container">
+
+  <div class="page-header">
+    <div>
+      <h1>My Proposals</h1>
+      <p>Track all the proposals you have submitted</p>
+    </div>
+    <button class="btn-browse" (click)="router.navigate(['/jobs'])">
+      Browse Jobs
+    </button>
+  </div>
+
+  <div class="error-box" *ngIf="errorMessage">{{ errorMessage }}</div>
+  <div class="success-box" *ngIf="successMessage">{{ successMessage }}</div>
+
+  <div class="loading" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading your proposals...</p>
+  </div>
+
+  <div class="bids-list" *ngIf="!isLoading">
+
+    <div class="empty-state" *ngIf="bids.length === 0">
+      <div class="empty-icon">📬</div>
+      <h3>No proposals yet</h3>
+      <p>Browse jobs and submit your first proposal!</p>
+      <button class="btn-primary" (click)="router.navigate(['/jobs'])">
+        Browse Jobs
+      </button>
+    </div>
+
+    <div class="bid-card" *ngFor="let bid of bids">
+      <div class="bid-header">
+        <div class="bid-status-row">
+          <span class="bid-status" [ngClass]="getStatusClass(bid.status)">
+            {{ bid.status }}
+          </span>
+          <span class="bid-price">${{ bid.price }}</span>
+        </div>
+      </div>
+
+      <div class="job-info">
+        <h3 class="job-title-link" (click)="viewJob(bid)">
+          {{ getJobTitle(bid) }}
+        </h3>
+        <div class="job-meta" *ngIf="getJobCategory(bid)">
+          <span class="job-category">{{ getJobCategory(bid) }}</span>
+          <span class="job-budget" *ngIf="getJobBudget(bid)">
+            Budget: ${{ getJobBudget(bid) }}
+          </span>
+        </div>
+      </div>
+
+      <div class="bid-message">
+        <p>{{ bid.cover_letter || bid.message }}</p>
+      </div>
+
+      <div class="bid-actions">
+        <button
+          *ngIf="bid.status === 'pending'"
+          (click)="withdrawBid(bid.id)"
+          class="btn-withdraw"
+          [disabled]="isDeletingId === bid.id">
+          {{ isDeletingId === bid.id ? 'Withdrawing...' : 'Withdraw Proposal' }}
+        </button>
+
+        <button
+          class="btn-view-job"
+          (click)="viewJob(bid)">
+          View Job →
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
